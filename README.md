@@ -16,6 +16,8 @@ Versione **0.8 beta** · Licenza **GNU GPL v3 o successiva** (copyleft) · Windo
 
 ## A chi è rivolto
 
+![Finestra di Cancellino, pagina Stato del PC](immagini/stato.png)
+
 Agli **assistenti tecnici (AT) delle scuole del Ministero dell'Istruzione e del Merito**, in particolare degli **Istituti Comprensivi** e degli **Istituti Superiori**: PC di laboratorio, carrelli di notebook e aule usati a turno da più classi con gli stessi account.
 
 ## Stato del progetto
