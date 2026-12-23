@@ -1,0 +1,23 @@
+# Cancellino - impostazioni per gli editor (https://editorconfig.org)
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# Script generati e .bat: solo ASCII, CRLF.
+[*.{ps1,bat}]
+charset = latin1
+end_of_line = crlf
+
+# Finestra e file di configurazione: UTF-8 con BOM (accenti), CRLF.
+[{gui/Finestra.ps1,gui/Finestra.xaml,*.txt}]
+charset = utf-8-bom
+end_of_line = crlf
+
+[*.md]
+charset = utf-8
+end_of_line = lf
+trim_trailing_whitespace = false

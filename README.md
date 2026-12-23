@@ -4,9 +4,15 @@
 
 Versione **0.8 beta** · Licenza **GNU GPL v3 o successiva** (copyleft) · Windows PowerShell 5.1, nessun programma di terze parti
 
-- **[Cancellino](https://github.com/at-mariogreco/cancellino)**: protezione e pulizia dei PC condivisi dagli studenti (PowerShell, GPL-3.0)
-
 ---
+
+> [!WARNING]
+> **Cancellino elimina file in modo definitivo e lo usi a tuo rischio.** È fornito "così com'è", senza alcuna garanzia.
+> A ogni spegnimento svuota Desktop, Download e dati dei browser di **tutti gli account non amministratori** del PC, compresi eventuali account standard dei docenti. I file eliminati non passano dal Cestino.
+> Prima di premere **Attiva** salva altrove i file importanti, fai un'immagine del disco e prova su un solo PC.
+> Nei limiti consentiti dalla legge, l'autore non risponde di danni, perdita di dati o interruzioni del servizio. Valgono i punti 15, 16 e 17 della [licenza](LICENSE).
+>
+> Progetto personale, non ufficiale: non è un prodotto del Ministero né di un istituto scolastico.
 
 ## A chi è rivolto
 
@@ -51,7 +57,7 @@ DISATTIVA (Manutenzione)  >  modifichi quello che serve  >  ATTIVA
 
 ## Installazione
 
-1. Scarica lo zip dalla pagina **Releases**. Prima di estrarlo: tasto destro > Proprietà > **Annulla blocco** > OK.
+1. Scarica lo zip dalla pagina [Releases](https://github.com/at-mariogreco/cancellino/releases), alla voce **Assets**. Prima di estrarlo: tasto destro > Proprietà > **Annulla blocco** > OK.
 2. Estrai la cartella e fai doppio clic su **`Cancellino.bat`** (chiede i permessi di amministratore).
 3. Premi **Installa**: Cancellino si copia in `C:\Cancellino`, crea il collegamento sul desktop e lascia il PC in Manutenzione.
 4. Configura dalla finestra, poi premi **Attiva**.
