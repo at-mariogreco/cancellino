@@ -4,6 +4,8 @@
 
 Versione **0.8 beta** · Licenza **GNU GPL v3 o successiva** (copyleft) · Windows PowerShell 5.1, nessun programma di terze parti
 
+- **[Cancellino](https://github.com/at-mariogreco/cancellino)**: protezione e pulizia dei PC condivisi dagli studenti (PowerShell, GPL-3.0)
+
 ---
 
 ## A chi è rivolto
