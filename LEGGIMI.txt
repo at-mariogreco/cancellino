@@ -1,0 +1,300 @@
+﻿CANCELLINO 0.8 beta
+===================
+Un tasto per tenere puliti e protetti gli account standard di Windows
+sui PC condivisi degli studenti.
+
+
+A CHI SERVE
+-----------
+Agli assistenti tecnici (AT) delle scuole del Ministero dell'Istruzione e
+del Merito, in particolare degli Istituti Comprensivi e degli Istituti
+Superiori: PC di laboratorio, carrelli di notebook, aule, usati a turno da
+più classi con gli stessi account.
+
+
+STATO DEL PROGETTO
+------------------
+Versione beta. Finora è stato usato in un solo Istituto Comprensivo, come
+progetto nato da esigenze reali. Prima di usarlo su molti PC, provalo su un
+PC di cui hai un'immagine di ripristino del disco (per esempio Rescuezilla).
+
+
+COMPATIBILITÀ
+-------------
+Provato su Windows 11 Pro Education 26H2, con account LOCALI.
+Le altre edizioni con i Criteri di gruppo locali (Pro, Education,
+Enterprise) dovrebbero funzionare, ma non sono provate.
+Non supportati: Windows Home; PC in un dominio Active Directory o uniti a
+Microsoft Entra ID (Cancellino non si installa e non pulisce).
+Usa solo Windows PowerShell 5.1 e componenti di Windows: niente da scaricare.
+
+
+COME È STATO SVILUPPATO
+-----------------------
+Cancellino è stato ideato, progettato e provato da Mario Greco, assistente
+tecnico, a partire dalle necessità reali di una scuola. Il codice è stato
+scritto con Claude (Anthropic), un'intelligenza artificiale: l'autore ha
+definito requisiti e scelte, guidato lo sviluppo e svolto le prove sui PC,
+ma non ha scritto il codice a mano.
+Lo diciamo prima che tu decida di usarlo: il codice è aperto e leggibile,
+e il file Test-Cancellino.bat esegue prove automatiche senza toccare Windows.
+
+
+LICENZA
+-------
+Software libero (copyleft): GNU General Public License versione 3 o
+successiva (file LICENSE). Puoi usarlo, studiarlo, modificarlo e
+ridistribuirlo, anche modificato, alle stesse condizioni. Nessuna garanzia.
+
+
+COSA FA
+-------
+Con ATTIVA, per TUTTI gli utenti standard:
+- blocca Impostazioni, Pannello di controllo, sfondo, temi, prompt dei comandi,
+  PowerShell, editor del registro, Gestione attività e altro;
+- a ogni spegnimento cancella Desktop, Download, file temporanei, Cestino,
+  cache e dati personali dei browser, programmi in avvio automatico e
+  quello che lo studente ha creato nella radice di C: (disattivabile).
+Restano: Documenti, Immagini, Musica, Video, impostazioni dei programmi,
+segnalibri di Chrome ed Edge.
+Firefox: cronologia e segnalibri stanno nello stesso file, quindi con
+"DatiPersonaliBrowser = si" si cancellano entrambi.
+
+I profili degli amministratori non vengono mai puliti né bloccati.
+Alcune impostazioni valgono però per tutto il PC, amministratori compresi:
+Windows Script Host spento, cronologia degli appunti e attività spente,
+schermata di blocco fissa, ibernazione spenta, coperchio = arresta.
+DISATTIVA e la disinstallazione rimettono i valori che c'erano prima.
+
+Criteri di gruppo: Cancellino aggiunge e toglie solo le proprie voci;
+quelle già presenti (anche messe da altri) restano.
+
+Servizi facoltativi (si attivano solo se configurati):
+- Icone del desktop: quali icone riceve ogni account (sezione dedicata sotto).
+- Siti bloccati: aggiunge una sezione al file hosts di Windows.
+  Il file hosts blocca solo il nome esatto (facebook.com non blocca
+  www.facebook.com): dalla finestra basta scrivere il sito, Cancellino
+  chiede al DNS quali varianti con www. e m. esistono e le aggiunge.
+  Altri sottodomini (es. vm.tiktok.com) vanno aggiunti a parte. Per
+  bloccare intere categorie di siti serve il filtro DNS.
+- DNS: imposta i server DNS scelti (per esempio un filtro per minori).
+
+Con DISATTIVA blocchi, impostazioni di sistema, file hosts e DNS tornano
+come prima e la pulizia va in pausa: il PC è libero per la manutenzione.
+Ibernazione, coperchio e avvio restano come li imposta l'installazione
+fino alla disinstallazione.
+
+
+INSTALLAZIONE
+-------------
+1. Se hai scaricato lo zip: prima di estrarlo, tasto destro sullo zip >
+   Proprietà > spunta "Annulla blocco" > OK. Così Windows non mostra
+   l'avviso "Impossibile verificare l'autore" a ogni apertura.
+   (Dopo l'installazione la copia in C:\Cancellino viene comunque sbloccata.)
+   Poi estrai la cartella dove vuoi (anche una chiavetta).
+2. Doppio clic su Cancellino.bat e conferma il controllo dell'account (UAC).
+3. La finestra mostra "Da installare": premi Installa.
+   Cancellino si copia in C:\Cancellino, crea il collegamento sul desktop,
+   si riapre da lì e lascia il PC in Manutenzione: nulla cambia finché
+   non premi Attiva.
+
+Prova facoltativa prima di installare: doppio clic su Test-Cancellino.bat.
+Controlla gli script e prova la cancellazione sicura, le icone e i
+collegamenti in una cartella temporanea con file finti. Non installa nulla
+e non modifica Windows.
+
+AGGIORNAMENTO
+Estrai la nuova versione e avvia il suo Cancellino.bat: la finestra mostra
+"Da aggiornare". Premi Aggiorna. Configurazione, copie dei valori originali
+e stato (PROTETTO o MANUTENZIONE) restano.
+Le versioni interne di sviluppo (numerate da 1.0 a 1.7.2) si aggiornano
+alla 0.8 beta allo stesso modo.
+
+Attenzione: l'installazione disattiva ibernazione e avvio rapido e imposta
+la chiusura del coperchio su "arresta il sistema", così la pulizia avviene
+a ogni fine lezione.
+
+C:\Cancellino è riservata agli amministratori: l'installazione ne fissa
+proprietario e permessi e li verifica; se qualcosa non torna si ferma.
+Se C:\Cancellino esiste già e contiene collegamenti o appartiene a un
+utente standard, l'installazione si ferma e chiede di eliminarla.
+Esplora file, aprendola, chiede "Continua": è normale e innocuo.
+
+
+USO
+---
+Il percorso di lavoro è sempre lo stesso:
+  DISATTIVA (Manutenzione)  >  modifichi quello che serve  >  ATTIVA
+
+- ATTIVA: protegge il PC. Chiude le sessioni degli utenti standard aperte.
+- DISATTIVA: manutenzione (installare programmi, preparare gli account...).
+
+La finestra ha un menu a sinistra:
+  Stato del PC         stato, controlli e il pulsante principale
+                       (Installa / Aggiorna / Attiva / Disattiva)
+  Pulizia              cartelle da svuotare, browser, opzioni
+  Icone del desktop    quali icone riceve ogni account standard
+  Siti bloccati        elenco dei siti, con ricerca e importazione da file
+  DNS                  DNS di Windows, filtro per minori o indirizzi scelti
+  Registro e manutenzione   registro, rapporto di diagnostica, disinstallazione
+  Guida
+Le pagine modificano impostazioni.txt, collegamenti.txt, siti-bloccati.txt e
+dns.txt (in C:\Cancellino; prima dell'installazione, quelli della cartella
+scaricata). Si possono anche leggere con il Blocco note. Se il PC è
+PROTETTO, dopo il salvataggio di siti, DNS o icone Cancellino chiede se
+applicarli subito.
+Durante un'operazione la finestra mostra l'avanzamento e non si chiude.
+
+Pallini dei servizi (pagina Stato): grigio = non usato, verde = attivo,
+rosso = errore, con il motivo.
+
+Sfondo uguale per tutti: metti un'immagine in C:\Cancellino\pubblico\sfondo.png
+prima di premere ATTIVA.
+
+Registro di tutte le operazioni: C:\Cancellino\dati\registro.txt
+
+"Ultima pulizia" è la data dell'ultima pulizia completata senza errori.
+Se lo spegnimento non completa la pulizia (spegnimento forzato, file in
+uso, errori), alla riaccensione parte una pulizia di riserva.
+Se impostazioni.txt contiene un errore o manca, la pulizia usa l'ultima
+versione valida del file; se non c'è, non cancella nulla (mai valori
+predefiniti). ATTIVA lo segnala con un avviso.
+Un file in sola lettura viene comunque cancellato; un collegamento
+(junction, hard link) dentro il Desktop viene tolto senza toccare la
+destinazione.
+
+
+ICONE DEL DESKTOP (facoltativo)
+------------------------------
+Le icone stanno nella raccolta di Cancellino (C:\Cancellino\icone). Per ogni
+icona si sceglie chi la riceve: Tutti, Nuovi account, un account, un gruppo
+locale (utile con molti account, per esempio uno per classe).
+  Nuovi account = account creati in seguito (le trovano già al primo accesso,
+  tramite il profilo modello Default di Windows) e account a cui non è
+  assegnata nessuna icona per nome o per gruppo.
+A ogni spegnimento, dopo la pulizia, ogni studente riceve sul desktop solo
+le icone assegnate a lui; con ATTIVA (o salvando dalla finestra con il PC
+protetto) succede subito. Se lo studente cancella un'icona, torna.
+La pagina ha due parti: in alto si scelgono le icone (elenco dei programmi
+installati: menu Start comune e app dello Store; oppure un collegamento
+personalizzato), sotto una tabella con una riga per icona e una colonna per
+account (o gruppo): una spunta = quell'account riceve quell'icona.
+
+Collegamento personalizzato: un'icona che apre un programma come serve.
+Si scelgono nome, programma (i browser installati: Chrome, Edge, Firefox,
+Brave; oppure un altro .exe), indirizzo, modalità (Normale, Anonima,
+Finestra senza barre, Schermo intero - da cui si esce con Alt+F4) e, per
+chi le conosce, opzioni aggiuntive. L'anteprima mostra il comando esatto.
+Icona: quella del programma (predefinita), quella del sito (scaricata dal
+sito stesso: prima l'icona grande per i telefoni, poi le icone della pagina,
+infine favicon.ico) oppure un'immagine a scelta (ICO, PNG, JPG, GIF, BMP).
+Ogni immagine viene ridisegnata in un file .ico nuovo (da 16 a 256 pixel) in
+C:\Cancellino\pubblico\icone, leggibile dagli studenti.
+Le "ricette" stanno in C:\Cancellino\collegamenti.txt: dalla tabella si
+possono modificare (pulsante Modifica) e ATTIVA ricrea tutte le icone, così
+se un aggiornamento sposta il browser l'icona si sistema da sola.
+Avvisi: se il programma è tra quelli bloccati da Cancellino o il sito è
+tra i siti bloccati, l'icona non funzionerà per gli studenti.
+
+Con almeno un'icona assegnata il Desktop pubblico resta sempre vuoto:
+le icone che trova (per esempio quella di un programma appena installato)
+passano nella raccolta, pronte da assegnare, e tutto il contenuto viene
+conservato in C:\Cancellino\dati\desktop-pubblico. La disinstallazione
+toglie le icone della raccolta dai desktop degli studenti e rimette il
+Desktop pubblico e il profilo Default com'erano.
+Gli amministratori non ricevono icone: il loro profilo non viene toccato
+(restano senza le icone del Desktop pubblico; c'è il menu Start).
+Nessuna icona assegnata = Cancellino non tocca le icone, il Desktop pubblico
+e il profilo Default.
+
+Posizione delle icone (interruttore nella pagina, acceso di partenza):
+ATTIVA memorizza come sono disposte le icone in ogni account standard e a
+ogni spegnimento la pulizia le rimette così. Per cambiarla, sempre con il
+solito percorso: DISATTIVA (Manutenzione), entra nell'account, sposta le
+icone, esci dall'account, poi ATTIVA. DISATTIVA rimette la posizione
+memorizzata, così si parte sempre da quella e non da quella lasciata da
+uno studente. Windows tiene la posizione nel registro dell'utente, in un
+formato non documentato: Cancellino la copia così com'è, senza
+modificarla. Se cambia la risoluzione dello schermo (proiettore) Windows
+può ridisporre le icone a modo suo.
+Da sapere: alcuni programmi, quando si aggiornano, rimettono la loro icona
+nel Desktop pubblico; Cancellino la sposta di nuovo allo spegnimento.
+
+
+PERSONALIZZAZIONI DI UN SINGOLO PC
+----------------------------------
+Esempio: aprire Firefox su un indirizzo all'accesso di un certo utente.
+Non usare la cartella Esecuzione automatica dell'utente né la chiave Run
+dell'utente: Cancellino le svuota a ogni spegnimento. Usa un'attività
+pianificata "All'accesso" di quell'utente (Utilità di pianificazione).
+
+
+LIMITI
+------
+Cancellino agevola la riservatezza ma non la garantisce: cancella i dati
+che trova nei percorsi noti. La pulizia avviene allo spegnimento: se due
+classi usano lo stesso account senza spegnere il PC, i dati restano.
+Per sicurezza la pulizia non attraversa mai collegamenti (junction): se
+uno studente ne crea uno al posto di Desktop o Download, quella cartella
+non viene pulita e il registro lo segnala (ATTENZIONE): eliminalo a mano.
+Cartelle Desktop o Download spostate (per esempio da OneDrive): non
+supportate, segnalate nel registro. I Documenti sono condivisi tra tutti gli
+studenti che usano lo stesso account. Le restrizioni non sono un muro
+assoluto: rendono difficili le manomissioni comuni e cancellano le
+tracce più comuni, ma non garantiscono l'integrità del sistema né la
+scomparsa di ogni traccia.
+Con "DatiPersonaliBrowser = si" anche gli accessi ai siti (per esempio
+all'account Google nel browser) si perdono a ogni spegnimento.
+
+
+DIAGNOSTICA (per segnalare un problema)
+---------------------------------------
+Pagina "Registro e manutenzione" > Crea il rapporto, oppure doppio clic
+su Cancellino-Debug.bat nella cartella del programma.
+Crea sul desktop il file Cancellino-diagnostica-<data>.txt con lo stato
+completo del PC (criteri, script, requisiti, servizi, registro).
+I nomi di utenti e amministratori vengono sostituiti (utente1,
+amministratore1...). Restano il nome del PC e gli indirizzi di rete:
+rileggi il file prima di inviarlo. Non modifica nulla.
+
+
+DISINSTALLAZIONE
+----------------
+Pagina "Registro e manutenzione" > Disinstalla. Compare solo se Cancellino,
+o una sua traccia, è presente sul PC. Funziona anche se C:\Cancellino è
+stata cancellata a mano: avvia Cancellino.bat dalla cartella scaricata.
+- toglie blocchi e impostazioni di sistema (senza bisogno di DISATTIVA);
+- ripristina il file hosts e i DNS originali (se il ripristino dei DNS
+  fallisce si ferma, per non perdere la copia; i DNS di schede non
+  presenti vengono salvati sul desktop);
+- toglie gli script di Cancellino dai Criteri di gruppo locali
+  (le altre voci restano);
+- ibernazione, coperchio e accesso automatico tornano ai valori salvati
+  all'installazione; dove mancano (installazione precedente cancellata
+  a mano), ai predefiniti di Windows (ibernazione attiva, coperchio =
+  sospendi);
+- toglie le icone della raccolta dai desktop degli studenti e rimette il
+  Desktop pubblico e il profilo Default com'erano;
+- elimina il collegamento sul desktop e la cartella C:\Cancellino,
+  compresi i file di configurazione: se ti servono, copiali prima.
+I file degli utenti non vengono toccati. Il file dei criteri per i non
+amministratori (C:\Windows\System32\GroupPolicyUsers\S-1-5-32-545)
+resta con le sole voci di altri, oppure vuoto: serve a togliere i blocchi
+agli utenti al loro prossimo accesso.
+
+
+PER CHI MODIFICA IL PROGRAMMA
+-----------------------------
+Cancellino.ps1 e Pulizia-Utenti.ps1 sono generati dai file nella cartella
+sviluppo\parti: le funzioni condivise dai due script (amministratori e
+profili, cancellazione che non segue i collegamenti, icone, registro dei
+profili) stanno una sola volta in comune.ps1. Dopo una modifica rilancia
+sviluppo\Componi.ps1, poi Test-Cancellino.bat.
+La finestra sta in gui\Finestra.ps1 e gui\Finestra.xaml (UTF-8 con BOM, per
+gli accenti): Cancellino.ps1 la carica dopo il motore.
+Codifiche: gli script .ps1 generati e i .bat sono in solo ASCII con a capo
+di Windows (CRLF); i file .txt di configurazione in UTF-8 con BOM.
+Test-Cancellino controlla anche che le funzioni comuni siano identiche nei
+due script e che nessuna variabile locale abbia il nome, a meno delle
+maiuscole, di una variabile dello script (in PowerShell sono la stessa).
+Le modifiche di ogni versione sono in CHANGELOG.md.

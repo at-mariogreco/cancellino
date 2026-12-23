@@ -1,0 +1,23 @@
+﻿# ============================================================
+#  CANCELLINO - server DNS (servizio facoltativo)
+# ============================================================
+#  Scrivere l'indirizzo dopo il segno =
+#  DNS1 VUOTO = i DNS di Windows non vengono toccati.
+#
+#  I DNS vengono impostati su tutte le schede di rete (Wi-Fi ed Ethernet).
+#  Prima di cambiarli, Cancellino salva quelli originali di ogni scheda e,
+#  con DISATTIVA, li rimette esattamente com'erano.
+#
+#  Esempio: AdGuard DNS Family (blocca siti per adulti e pericolosi)
+#      DNS1 = 94.140.14.15
+#      DNS2 = 94.140.15.16
+#      DNS1_IPv6 = 2a10:50c0::bad1:ff
+#      DNS2_IPv6 = 2a10:50c0::bad2:ff
+#
+#  Dopo aver salvato, se il PC è PROTETTO, Cancellino chiede se applicare subito.
+# ============================================================
+
+DNS1 =
+DNS2 =
+DNS1_IPv6 =
+DNS2_IPv6 =

@@ -1,0 +1,25 @@
+﻿# ============================================================
+#  CANCELLINO - siti bloccati (servizio facoltativo)
+# ============================================================
+#  Un dominio per riga, senza http:// e senza percorso.
+#  Esempio corretto:   tiktok.com
+#  Esempio sbagliato:  https://www.tiktok.com/video
+#
+#  Il file hosts blocca solo il nome esatto: tiktok.com NON blocca www.tiktok.com.
+#  Dalla finestra di Cancellino (pagina Siti bloccati) basta scrivere il sito:
+#  le varianti con www. e m. che esistono vengono aggiunte da sole.
+#  Scrivendo qui a mano, ogni variante va su una riga:
+#      tiktok.com
+#      www.tiktok.com
+#      m.tiktok.com
+#
+#  FILE VUOTO (solo commenti) = il file hosts di Windows non viene toccato.
+#  Cancellino aggiunge al file hosts solo una sua sezione e non cancella
+#  mai le righe originali.
+#
+#  Non inserire domini Microsoft (microsoft.com, windows.com, live.com...):
+#  Defender considera sospetta la modifica e la annulla.
+#
+#  Dopo aver salvato, se il PC è PROTETTO, Cancellino chiede se applicare subito.
+# ============================================================
+

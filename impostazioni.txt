@@ -1,0 +1,70 @@
+﻿# ============================================================
+#  CANCELLINO - impostazioni della pulizia (CORE)
+# ============================================================
+#  Le righe che iniziano con # sono commenti: non vengono lette.
+#  Righe vuote e spazi in più vengono ignorati.
+#  I percorsi sono RELATIVI al profilo dell'utente
+#  (esempio: Desktop\* = C:\Users\<utente>\Desktop\*).
+#
+#  Cartella\*          svuota la cartella (la cartella resta)
+#  Cartella\nome_*.db  elimina i file che corrispondono al filtro
+#  Cartella            elimina la cartella intera
+#  * e ? solo nell'ultima parte, dopo una cartella (Desktop\* sì, * da solo no).
+#
+#  Valgono per TUTTI gli utenti standard del PC.
+#  I profili degli amministratori non vengono mai toccati.
+#  Se il file contiene un errore (o manca), la pulizia usa l'ultima versione
+#  valida; se non c'è, non cancella nulla. Pallino rosso sull'icona
+#  Impostazioni finché non lo correggi.
+# ============================================================
+
+# Cartelle da svuotare a ogni spegnimento
+[CARTELLE]
+Desktop\*
+Downloads\*
+AppData\Local\Temp\*
+AppData\Local\Microsoft\Windows\INetCache\*
+AppData\Local\Microsoft\Windows\Explorer\thumbcache_*.db
+AppData\Roaming\Microsoft\Windows\Recent\*
+AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\*
+
+# Browser della famiglia Chromium: cartella "User Data" (relativa al profilo).
+# Firefox viene riconosciuto da solo e non va elencato.
+# Un browser non installato viene semplicemente saltato.
+[BROWSER]
+AppData\Local\Google\Chrome\User Data
+AppData\Local\Microsoft\Edge\User Data
+AppData\Local\BraveSoftware\Brave-Browser\User Data
+AppData\Local\Vivaldi\User Data
+AppData\Roaming\Opera Software\Opera Stable
+
+[OPZIONI]
+# si = cancella anche cronologia, cookie, password salvate, dati dei moduli e sessioni.
+#      Firefox: anche i segnalibri (stanno nello stesso file della cronologia).
+# no = cancella solo le cache (usare sui PC con account del browser sincronizzati,
+#      altrimenti vengono disconnessi a ogni spegnimento).
+DatiPersonaliBrowser = si
+
+# si = elimina gli elementi che lo studente ha creato nella radice di C: (es. C:\miacartella).
+#      Vengono eliminati solo quelli di cui l'utente standard è proprietario.
+# no = la radice di C: non viene toccata.
+PuliziaRadiceC = si
+
+# si = ATTIVA memorizza la posizione delle icone sul desktop di ogni account standard
+#      e a ogni spegnimento la rimette. Per cambiarla: DISATTIVA, entra nell'account,
+#      sposta le icone, esci, poi ATTIVA.
+# no = la posizione delle icone non viene toccata.
+PosizioneIcone = si
+
+# Icone del desktop (facoltativo). Si gestiscono dalla finestra, pagina "Icone del desktop".
+# Una riga per icona della raccolta (C:\Cancellino\icone):   Nome.lnk = destinatari
+# Destinatari, separati da virgola:
+#   *          tutti gli utenti standard
+#   nuovi      account creati in seguito (profilo modello Default) e account senza altre icone
+#   Alunno     un account;   @Classe1A   i membri di un gruppo locale
+# Esempio:   Google Chrome.lnk = *
+#            Word.lnk = Alunno, @Classe1A
+# Con almeno una riga il Desktop pubblico resta sempre vuoto: il contenuto viene conservato
+# in C:\Cancellino\dati e la disinstallazione lo rimette al suo posto.
+# Sezione vuota: Cancellino non tocca le icone, il Desktop pubblico e il profilo Default.
+[ICONE]
